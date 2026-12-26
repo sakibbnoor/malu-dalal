@@ -16,11 +16,12 @@ jobs:
         with:
           flutter-version: '3.24.5'
           channel: stable
-      - run: unzip -q "malu_dalal_source (2).zip"
+      - run: unzip -q "$(ls malu_dalal_v2*.zip | head -1)"
       - name: Build APK
         working-directory: malu_dalal
         shell: bash
         run: |
+          mkdir -p ~/.android && cp debug.keystore ~/.android/
           flutter create --platforms=android --org com.maludalal --project-name app .
           sed -i 's/android:label="[^"]*"/android:label="মালু দালাল"/' android/app/src/main/AndroidManifest.xml
           flutter pub get
