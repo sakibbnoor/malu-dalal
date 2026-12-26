@@ -22,6 +22,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p ~/.android && cp debug.keystore ~/.android/
+          sed -i 's/gal: .*/gal: 2.3.1/' pubspec.yaml
           flutter create --platforms=android --org com.maludalal --project-name app .
           sed -i 's/android:label="[^"]*"/android:label="মালু দালাল"/' android/app/src/main/AndroidManifest.xml
           flutter pub get
